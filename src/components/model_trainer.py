@@ -97,9 +97,7 @@ class ModelTrainer:
             model = get_peft_model(model, peft_config)
             logging.info(f"Parametros entrenables: {model.print_trainable_parameters()}")
             run_name = "LORA-"+run_name 
-        #bf16=False
-        #if "bart" in model_name or "m2m100" in model_name:    
-        #    bf16=True
+        
         wandb.init(
             project=self.config.project_name, 
             group=f"{model_name}-experiments", 
